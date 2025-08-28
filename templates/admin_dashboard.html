@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4 text-white">
+  <h2>📊 Admin Dashboard</h2>
+  <hr>
+
+  <!-- Summary Cards -->
+  <div class="row mb-4">
+    <div class="col-md-3">
+      <div class="card bg-primary text-white p-3 rounded shadow">
+        <h5>Total Users</h5>
+        <h3>{{ users|length }}</h3>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card bg-success text-white p-3 rounded shadow">
+        <h5>Total Tickets</h5>
+        <h3>{{ tickets|length }}</h3>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card bg-warning text-dark p-3 rounded shadow">
+        <h5>Open Tickets</h5>
+        <h3>{{ tickets|selectattr("status", "equalto", "Open")|list|length }}</h3>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card bg-danger text-white p-3 rounded shadow">
+        <h5>Closed Tickets</h5>
+        <h3>{{ tickets|selectattr("status", "equalto", "Closed")|list|length }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tickets Table -->
+  <h4>🎫 All Tickets</h4>
+  <table class="table table-dark table-hover">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Priority</th>
+        <th>User</th>
+        <th>Created At</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ticket in tickets %}
+      <tr>
+        <td>{{ ticket.id }}</td>
+        <td>{{ ticket.title }}</td>
+        <td>{{ ticket.status }}</td>
+        <td>{{ ticket.priority }}</td>
+        <td>{{ ticket.user.name if ticket.user else 'N/A' }}</td>
+        <td>{{ ticket.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <!-- User List -->
+  <h4 class="mt-4">👥 Registered Users</h4>
+  <ul class="list-group">
+    {% for user in users %}
+    <li class="list-group-item bg-dark text-white">
+      {{ user.name }} ({{ user.email }})
+    </li>
+    {% endfor %}
+  </ul>
+
+  <!-- Quick Actions -->
+  <div class="mt-4">
+    <a href="{{ url_for('kb_list') }}" class="btn btn-info">📚 View Knowledge Base</a>
+    <a href="{{ url_for('export_tickets') }}" class="btn btn-secondary">⬇ Export Tickets</a>
+  </div>
+</div>
+
+{% endblock %}

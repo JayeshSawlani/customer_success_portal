@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h2>Welcome!</h2>
+  <p>This portal showcases Customer Success features: onboarding, knowledge base, ticketing, and a simple chat assistant.</p>
+  <div class="cards">
+    <a class="card" href="{{ url_for('onboarding') }}">
+      <h3>Onboarding</h3>
+      <p>Step-by-step guide for new users.</p>
+    </a>
+    <a class="card" href="{{ url_for('kb_list') }}">
+      <h3>Knowledge Base</h3>
+      <p>Self-serve documentation & FAQs.</p>
+    </a>
+    <a class="card" href="{{ url_for('tickets') }}">
+      <h3>Tickets</h3>
+      <p>Raise, track, and resolve issues.</p>
+    </a>
+    <a class="card" href="{{ url_for('chat') }}">
+      <h3>Chat</h3>
+      <p>Ask quick questions via the assistant.</p>
+    </a>
+  </div>
+</section>
+{% endblock %}

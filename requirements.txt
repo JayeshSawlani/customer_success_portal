@@ -1,0 +1,11 @@
+Flask
+Flask-SQLAlchemy
+Flask-Login
+Flask-Mail
+authlib
+requests
+oauthlib
+python-dotenv
+markdown
+python-slugify
+pandas

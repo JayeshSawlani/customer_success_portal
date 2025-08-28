@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Knowledge Base Header -->
+<div style="background-color:#1e293b; padding:50px; color:white; text-align:center; border-radius:12px; max-width:1100px; margin:40px auto; box-shadow:0 4px 12px rgba(0,0,0,0.4);">
+  <h2 style="font-size:2rem; font-weight:bold; margin-bottom:15px;">📚 Knowledge Base</h2>
+  <p style="font-size:1.1rem; margin-bottom:20px; color:#cbd5e1;">
+    Explore guides, FAQs, and resources to make the most of your Customer Success Portal.
+  </p>
+
+  <!-- Search Bar -->
+  <div style="margin: 20px auto; max-width: 600px; display:flex;">
+    <input type="text" placeholder="Search our knowledge base..." 
+           style="flex:1; padding:10px; border:none; border-radius:8px 0 0 8px; outline:none;">
+    <button style="background:#60a5fa; border:none; color:white; padding:10px 20px; border-radius:0 8px 8px 0; cursor:pointer;">
+      Search
+    </button>
+  </div>
+</div>
+
+<!-- Content Section -->
+<div style="display:flex; gap:30px; max-width:1200px; margin:40px auto; flex-wrap:wrap;">
+
+  <!-- Left Sidebar Filters -->
+  <div style="flex:1; min-width:250px; background:#4174a6; border-radius:12px; padding:20px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+    <h3 style="margin-bottom:15px; color:#1e293b;">📂 Categories</h3>
+    <ul style="list-style:none; padding:0; margin:0; line-height:2;">
+      <li>➡️ Getting Started</li>
+      <li>➡️ Account & Profile</li>
+      <li>➡️ Billing & Payments</li>
+      <li>➡️ Support & Tickets</li>
+      <li>➡️ Live Chat & Messaging</li>
+      <li>➡️ Admin Guides</li>
+    </ul>
+  </div>
+
+  <!-- Main Articles Section -->
+  <div style="flex:3; min-width:500px;">
+
+    <!-- Featured Articles -->
+    <h3 style="margin-bottom:20px; color:#1e293b;">⭐ Featured Articles</h3>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:20px;">
+      
+      <div style="background:#4174a6; border-radius:12px; padding:20px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+        <h4 style="margin-bottom:10px;">🔑 How to Reset Your Password</h4>
+        <p style="font-size:0.95rem; color:#475569;">Step-by-step guide to recover or reset your account password.</p>
+      </div>
+
+      <div style="background:#4174a6; border-radius:12px; padding:20px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+        <h4 style="margin-bottom:10px;">💳 Managing Billing & Payments</h4>
+        <p style="font-size:0.95rem; color:#475569;">Learn how to update your payment methods and view invoices.</p>
+      </div>
+
+      <div style="background:#4174a6; border-radius:12px; padding:20px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+        <h4 style="margin-bottom:10px;">👥 Adding Team Members</h4>
+        <p style="font-size:0.95rem; color:#475569;">Invite colleagues to collaborate in your Customer Success Portal.</p>
+      </div>
+    </div>
+
+    <!-- Knowledge Base Checklist -->
+    <div style="margin-top:40px; background:#1e293b; padding:30px; border-radius:12px; color:white;">
+      <h3 style="font-size:1.3rem; margin-bottom:15px;">✅ Knowledge Base Checklist</h3>
+      <ol style="line-height:1.8; font-size:1.05rem;">
+        <li>Search for articles using the search bar.</li>
+        <li>Filter by category (product, topic, etc.).</li>
+        <li>Read step-by-step guides for common issues.</li>
+        <li>Bookmark or save helpful articles.</li>
+        <li>Check “Featured Articles” for trending solutions.</li>
+        <li>Still need help? <a href="{{ url_for('new_ticket') }}" style="color:#60a5fa; text-decoration:none; font-weight:bold;">Open a ticket</a> or <a href="{{ url_for('chat') }}" style="color:#60a5fa; text-decoration:none; font-weight:bold;">Chat</a> with us.</li>
+      </ol>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

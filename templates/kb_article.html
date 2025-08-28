@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="kb-article">
+  <h2>{{ article.title }}</h2>
+  <div class="content">
+    {{ article.content_md|md }}
+  </div>
+</article>
+{% endblock %}

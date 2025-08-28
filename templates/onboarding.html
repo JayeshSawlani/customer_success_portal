@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Hero Section -->
+<div style="background: linear-gradient(135deg, #1e293b, #0f172a); padding: 60px 20px; text-align: center; color: white; border-radius: 0 0 20px 20px;">
+  <h1 style="font-size: 2.5rem; font-weight: bold; margin-bottom: 15px;">
+    🚀 Onboarding Checklist
+  </h1>
+  <p style="max-width: 700px; margin: 0 auto; font-size: 1.1rem; line-height: 1.6; color: #cbd5e1;">
+    Follow these simple steps to get started with your <strong>Customer Success Portal</strong>.
+  </p>
+</div>
+
+<!-- Steps Section -->
+<div style="max-width: 900px; margin: 50px auto; display: grid; gap: 20px;">
+  
+  <!-- Step 1 -->
+  <div style="background: #1e293b; color: white; padding: 20px; border-radius: 12px; display: flex; align-items: center; gap: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+    <div style="font-size: 1.8rem;">📧</div>
+    <div>
+      <h3 style="margin: 0; font-size: 1.2rem;">Create your account & verify your email</h3>
+      <p style="margin: 5px 0 0; color: #cbd5e1;">Sign up and confirm your email to unlock access.</p>
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div style="background: #1e293b; color: white; padding: 20px; border-radius: 12px; display: flex; align-items: center; gap: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+    <div style="font-size: 1.8rem;">👤</div>
+    <div>
+      <h3 style="margin: 0; font-size: 1.2rem;">Complete your profile</h3>
+      <p style="margin: 5px 0 0; color: #cbd5e1;">Add your name, organization, and role.</p>
+    </div>
+  </div>
+
+  <!-- Step 3 -->
+  <div style="background: #1e293b; color: white; padding: 20px; border-radius: 12px; display: flex; align-items: center; gap: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+    <div style="font-size: 1.8rem;">🤝</div>
+    <div>
+      <h3 style="margin: 0; font-size: 1.2rem;">Invite your team</h3>
+      <p style="margin: 5px 0 0; color: #cbd5e1;">Optionally, bring in your colleagues to collaborate.</p>
+    </div>
+  </div>
+
+  <!-- Step 4 -->
+  <div style="background: #1e293b; color: white; padding: 20px; border-radius: 12px; display: flex; align-items: center; gap: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+    <div style="font-size: 1.8rem;">🧭</div>
+    <div>
+      <h3 style="margin: 0; font-size: 1.2rem;">Walk through the dashboard tour</h3>
+      <p style="margin: 5px 0 0; color: #cbd5e1;">Learn how to navigate features quickly.</p>
+    </div>
+  </div>
+
+  <!-- Step 5 -->
+  <div style="background: #1e293b; color: white; padding: 20px; border-radius: 12px; display: flex; align-items: center; gap: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+    <div style="font-size: 1.8rem;">📚</div>
+    <div>
+      <h3 style="margin: 0; font-size: 1.2rem;">Check the Knowledge Base</h3>
+      <p style="margin: 5px 0 0; color: #cbd5e1;">Find quick tips and helpful guides anytime.</p>
+    </div>
+  </div>
+
+  <!-- Step 6 -->
+  <div style="background: #1e293b; color: white; padding: 20px; border-radius: 12px; display: flex; align-items: center; gap: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+    <div style="font-size: 1.8rem;">💬</div>
+    <div>
+      <h3 style="margin: 0; font-size: 1.2rem;">Need help?</h3>
+      <p style="margin: 5px 0 0; color: #cbd5e1;">
+        <a href="{{ url_for('new_ticket') }}" style="color:#60a5fa; text-decoration:none; font-weight:bold;">Open a ticket</a>
+        or use <a href="{{ url_for('chat') }}" style="color:#60a5fa; text-decoration:none; font-weight:bold;">Chat</a>.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

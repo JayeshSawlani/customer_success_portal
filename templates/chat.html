@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="max-width:800px; margin:40px auto; background:#1e293b; padding:20px; border-radius:12px; color:white;">
+  <h2>💬 AI Chat Assistant</h2>
+  
+  <!-- Chat Window -->
+  <div id="chat-box" style="height:400px; overflow-y:auto; background:#c9c5bc; padding:15px; border-radius:8px; margin-bottom:15px;">
+    <div><strong>AI:</strong> Hi! I’m your Customer Success Assistant. How can I help you today? 😊</div>
+  </div>
+
+  <!-- Input -->
+  <div style="display:flex; gap:10px;">
+    <input id="user-input" type="text" placeholder="Type your question..." 
+           style="flex:1; padding:10px; border:none; border-radius:8px; outline:none;">
+    <button id="send-btn"
+            style="background:#60a5fa; border:none; color:white; padding:10px 20px; border-radius:8px; cursor:pointer;">
+      Send
+    </button>
+  </div>
+</div>
+
+<script>
+async function sendMessage() {
+  const input = document.getElementById("user-input");
+  const message = input.value.trim();
+  if (!message) return;
+
+  const chatBox = document.getElementById("chat-box");
+  chatBox.innerHTML += `<div><strong>You:</strong> ${message}</div>`;
+  input.value = "";
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message })
+    });
+
+    if (!response.ok) throw new Error("Server error " + response.status);
+
+    const data = await response.json();
+    chatBox.innerHTML += `<div><strong>AI:</strong> ${data.reply}</div>`;
+    chatBox.scrollTop = chatBox.scrollHeight;
+  } catch (err) {
+    chatBox.innerHTML += `<div style="color:red;"><strong>Error:</strong> ${err.message}</div>`;
+  }
+}
+
+// Attach event listeners
+document.getElementById("send-btn").addEventListener("click", sendMessage);
+document.getElementById("user-input").addEventListener("keypress", function(e) {
+  if (e.key === "Enter") sendMessage();
+});
+</script>
+
+{% endblock %}

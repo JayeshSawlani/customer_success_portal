@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="tickets-header">
+  <h2>Tickets</h2>
+  <a class="btn" href="{{ url_for('new_ticket') }}">+ New Ticket</a>
+</div>
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Title</th>
+      <th>Status</th>
+      <th>Priority</th>
+      <th>Created</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for t in tickets %}
+    <tr>
+      <td>#{{ t.id }}</td>
+      <td>{{ t.title }}</td>
+      <td><span class="pill {{ t.status|lower|replace(' ', '-') }}">{{ t.status }}</span></td>
+      <td>{{ t.priority }}</td>
+      <td>{{ t.created_at.strftime('%Y-%m-%d') }}</td>
+      <td><a class="link" href="{{ url_for('ticket_detail', ticket_id=t.id) }}">View</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">No tickets yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
